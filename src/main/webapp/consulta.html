@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Consulta de Serviços</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Governo Inteligente</a>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Página Inicial</a></li>
+        <li class="nav-item"><a class="nav-link active" href="consulta.html">Consulta de Serviços</a></li>
+        <li class="nav-item"><a class="nav-link" href="agendamento.html">Agendamento</a></li>
+        <li class="nav-item"><a class="nav-link" href="transparencia.html">Transparência</a></li>
+        <li class="nav-item"><a class="nav-link" href="contato.html">Contato</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Conteúdo -->
+<section class="container my-5">
+  <h2>Consulta de Serviços</h2>
+  <form id="form-consulta" class="row g-3" action="javascript:void(0);">
+    <div class="col-md-8">
+      <input type="text" class="form-control" id="termo" placeholder="Digite o serviço que deseja consultar">
+    </div>
+    <div class="col-md-4">
+      <button type="submit" class="btn btn-primary w-100">Pesquisar</button>
+    </div>
+  </form>
+</section>
+  <div id="resultados" class="mt-5"></div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const form = document.getElementById("form-consulta");
+        form.addEventListener("submit", function(e) {
+            e.preventDefault(); // bloqueia totalmente o reload
+
+            const termo = document.getElementById("termo").value.trim();
+            if (!termo) return;
+
+            fetch(`consulta?q=${encodeURIComponent(termo)}`)
+                .then(res => res.json())
+                .then(data => {
+                    const resultadosDiv = document.getElementById("resultados");
+                    resultadosDiv.innerHTML = "";
+
+                    if (!data || data.length === 0) {
+                        resultadosDiv.innerHTML = "<p>Nenhum serviço encontrado.</p>";
+                        return;
+                    }
+
+                    const ul = document.createElement("ul");
+                    ul.classList.add("list-group");
+
+                    data.forEach(servico => {
+                        const li = document.createElement("li");
+                        li.classList.add("list-group-item");
+                        li.innerHTML = `<strong>${servico.name}</strong><br>${servico.description}`;
+                        ul.appendChild(li);
+                    });
+
+                    resultadosDiv.appendChild(ul);
+                })
+                .catch(err => {
+                    console.error(err);
+                    document.getElementById("resultados").innerHTML = "<p>Erro ao buscar serviços.</p>";
+                });
+        });
+    });
+  </script>

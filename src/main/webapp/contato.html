@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Contato</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Governo Inteligente</a>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Página Inicial</a></li>
+        <li class="nav-item"><a class="nav-link" href="consulta.html">Consulta de Serviços</a></li>
+        <li class="nav-item"><a class="nav-link" href="agendamento.html">Agendamento</a></li>
+        <li class="nav-item"><a class="nav-link" href="transparencia.html">Transparência</a></li>
+        <li class="nav-item"><a class="nav-link active" href="contato.html">Contato</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Formulário -->
+<section class="container my-5">
+  <h2>Fale Conosco</h2>
+  <form action="contato" method="POST" class="row g-3">
+    <div class="col-md-6">
+      <label for="nome" class="form-label">Nome</label>
+      <input type="text" class="form-control" name="nome" id="nome" required>
+    </div>
+    <div class="col-md-6">
+      <label for="email" class="form-label">E-mail</label>
+      <input type="email" class="form-control" name="email" id="email" required>
+    </div>
+    <div class="col-12">
+      <label for="assunto" class="form-label">Assunto</label>
+      <input type="text" class="form-control" name="assunto" id="assunto">
+    </div>
+    <div class="col-12">
+      <label for="mensagem" class="form-label">Mensagem</label>
+      <textarea class="form-control" name="mensagem" id="mensagem" rows="5" required></textarea>
+    </div>
+    <div class="col-12">
+      <button type="submit" class="btn btn-primary w-100">Enviar</button>
+    </div>
+  </form>
+</section>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Governo Inteligente</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">Governo Inteligente</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Página Inicial</a></li>
+        <li class="nav-item"><a class="nav-link" href="consulta.html">Consulta de Serviços</a></li>
+        <li class="nav-item"><a class="nav-link" href="agendamento.html">Agendamento</a></li>
+        <li class="nav-item"><a class="nav-link" href="transparencia.html">Transparência</a></li>
+        <li class="nav-item"><a class="nav-link" href="contato.html">Contato</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Banner -->
+<header class="bg-light text-center text-dark py-5" style="background: url('https://picsum.photos/1200/400?blur=2') center/cover no-repeat;">
+  <div class="container py-5">
+    <h1 class="display-3 fw-bold text-white text-shadow">Bem-vindo ao Governo Inteligente</h1>
+    <p class="lead text-white-50">Transparência, eficiência e inovação ao alcance de todos</p>
+    <a href="consulta.html" class="btn btn-primary btn-lg mt-3">Acesse os Serviços</a>
+  </div>
+</header>
+
+<!-- Serviços em destaque -->
+<section class="container my-5">
+  <h2 class="text-center mb-4">Serviços em Destaque</h2>
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-body text-center">
+          <h5 class="card-title">Consulta de Serviços</h5>
+          <p class="card-text">Encontre facilmente os serviços disponíveis para a população.</p>
+          <a href="consulta.html" class="btn btn-outline-primary">Consultar</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-body text-center">
+          <h5 class="card-title">Agendamento</h5>
+          <p class="card-text">Agende atendimentos de forma simples e rápida, sem filas.</p>
+          <a href="agendamento.html" class="btn btn-outline-success">Agendar</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-body text-center">
+          <h5 class="card-title">Transparência</h5>
+          <p class="card-text">Acompanhe como os recursos públicos estão sendo utilizados.</p>
+          <a href="transparencia.html" class="btn btn-outline-warning">Ver Gastos</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Valores -->
+<section class="bg-primary text-white py-5">
+  <div class="container text-center">
+    <h2>Nossos Valores</h2>
+    <div class="row mt-4">
+      <div class="col-md-4">
+        <h4>Transparência</h4>
+        <p>Informações claras e acessíveis para toda a população.</p>
+      </div>
+      <div class="col-md-4">
+        <h4>Inovação</h4>
+        <p>Tecnologia a serviço do cidadão para modernizar o governo.</p>
+      </div>
+      <div class="col-md-4">
+        <h4>Eficiência</h4>
+        <p>Serviços públicos mais rápidos, fáceis e acessíveis.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Cotações -->
+<section class="container my-5">
+  <h2 class="text-center mb-4">Cotações</h2>
+  <div class="row justify-content-center g-4">
+    <!-- Dólar -->
+    <div class="col-md-4">
+      <div class="card text-center shadow-sm h-100">
+        <div class="card-body">
+          <h5 class="card-title">Dólar (USD/BRL)</h5>
+          <p class="display-6" id="cotacao-dolar">Carregando...</p>
+        </div>
+      </div>
+    </div>
+    <!-- Euro -->
+    <div class="col-md-4">
+      <div class="card text-center shadow-sm h-100">
+        <div class="card-body">
+          <h5 class="card-title">Euro (EUR/BRL)</h5>
+          <p class="display-6" id="cotacao-euro">Carregando...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Cotação do Dólar
+  fetch('/governo-inteligente/cotacao-dolar')
+    .then(res => res.text())
+    .then(valor => {
+      document.getElementById('cotacao-dolar').innerText = "R$ " + valor;
+    })
+    .catch(err => console.error("Erro ao carregar cotação do dólar:", err));
+
+  // Cotação do Euro
+  fetch('/governo-inteligente/cotacao-euro')
+    .then(res => res.text())
+    .then(valor => {
+      document.getElementById('cotacao-euro').innerText = "R$ " + valor;
+    })
+    .catch(err => console.error("Erro ao carregar cotação do euro:", err));
+</script>
+
+
+<!-- Rodapé -->
+<footer class="bg-dark text-white text-center py-3">
+  <p class="mb-0">&copy; 2025 Governo Inteligente. Todos os direitos reservados.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

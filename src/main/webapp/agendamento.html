@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Agendamento de Serviços</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Governo Inteligente</a>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Página Inicial</a></li>
+        <li class="nav-item"><a class="nav-link" href="consulta.html">Consulta de Serviços</a></li>
+        <li class="nav-item"><a class="nav-link active" href="agendamento.html">Agendamento</a></li>
+        <li class="nav-item"><a class="nav-link" href="transparencia.html">Transparência</a></li>
+        <li class="nav-item"><a class="nav-link" href="contato.html">Contato</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Formulário -->
+<section class="container my-5">
+  <form action="agendamento" method="POST" class="row g-3">
+    <div class="col-md-4">
+      <label for="cep" class="form-label">CEP</label>
+      <input type="text" class="form-control" name="cep" id="cep" required>
+    </div>
+    <div class="col-md-8">
+      <label for="endereco" class="form-label">Endereço</label>
+      <input type="text" class="form-control" name="endereco" id="endereco" readonly>
+    </div>
+    <div class="col-md-6">
+      <label for="cidade" class="form-label">Cidade</label>
+      <input type="text" class="form-control" name="cidade" id="cidade" readonly>
+    </div>
+    <div class="col-md-6">
+      <label for="uf" class="form-label">UF</label>
+      <input type="text" class="form-control" name="uf" id="uf" readonly>
+    </div>
+
+    <!-- Campos já existentes -->
+    <div class="col-md-6">
+      <label for="nome" class="form-label">Nome</label>
+      <input type="text" class="form-control" name="nome" id="nome" required>
+    </div>
+    <div class="col-md-6">
+      <label for="email" class="form-label">E-mail</label>
+      <input type="email" class="form-control" name="email" id="email" required>
+    </div>
+    <div class="col-md-6">
+      <label for="servico" class="form-label">Serviço</label>
+      <select class="form-select" name="servico" id="servico" required>
+        <option value="">Selecione...</option>
+        <option value="documento">Emissão de Documento</option>
+        <option value="saude">Atendimento de Saúde</option>
+        <option value="educacao">Educação</option>
+      </select>
+    </div>
+    <div class="col-md-6">
+      <label for="data" class="form-label">Data</label>
+      <input type="date" class="form-control" name="data" id="data" required>
+    </div>
+    <div class="col-md-12">
+      <button type="submit" class="btn btn-success w-100">Agendar</button>
+    </div>
+  </form>
+</section>
+
+<script>
+  // Busca no ViaCEP quando o usuário sai do campo CEP
+  document.getElementById("cep").addEventListener("blur", async () => {
+    const cep = document.getElementById("cep").value.replace(/\D/g, "");
+    if (cep.length === 8) {
+      try {
+        const resp = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+        const data = await resp.json();
+        if (!data.erro) {
+          document.getElementById("endereco").value = data.logradouro + ", " + data.bairro;
+          document.getElementById("cidade").value = data.localidade;
+          document.getElementById("uf").value = data.uf;
+        } else {
+          alert("CEP não encontrado");
+        }
+      } catch (e) {
+        alert("Erro ao consultar o CEP");
+      }
+    }
+  });
+</script>
+
+</body>
+</html>
